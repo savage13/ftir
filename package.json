@@ -1,0 +1,11 @@
+{
+    "scripts": {
+        "dev": "esbuild --outfile=./main2.js ./src/main.ts --watch --bundle --sourcemap"
+    },
+    "dependencies": {
+        "chart.js": "^4.5.1",
+        "chartjs-plugin-zoom": "^2.2.0",
+        "esbuild": "^0.27.3",
+        "throttle-typescript": "^1.1.0"
+    }
+}

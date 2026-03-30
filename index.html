@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<head>
+  <!--<script src="chart.js"></script>
+  <script src="hammer.js"></script>
+  <script src="chartjs-plugin-zoom.min.js"></script>
+-->
+</head>
+<body>
+  <div id="dropdiv">
+    <div id="title">Drop Spectrum here</div>
+    <div id="doc">csv file as wavenumber, absorbance</div>
+    <!-- <input type="file" id="fileinput" accept="*" /> -->
+    <div>
+      <a href="javascript:void(0);" id="sample">Try an example spectrum</a>
+    </div>
+  </div>
+  <div id="d">
+    <canvas id="c" width="1200" height="1200"></canvas>
+  </div>
+
+  <div class="menu">
+    <button id="new_button">New</button>
+    <button id="control_button">Controls</button>
+    <button id="spectrum_button">Spectrum</button>
+    <button id="download">Download filtered</button>
+    <span id="msg"></span>
+  </div>
+
+    <div id="freqplot_div" class="window">
+      <div class="titlebar">Frequency</div>
+      <canvas id="freqplot" width="300", height="300"></canvas>
+    </div>
+
+  <div id="control" class="window">
+    <div class="titlebar">Parameters</div>
+    <div class="row">
+      <label>Center (Hz)</label>
+      <input type="range" min="10" max="500" id="cut0" name="cut0" value="125" step="0.1">
+      <input type="text" for="cut0" id="cut0_label" class="number">
+    </div>
+    <div class="row">
+      <label>Width (Hz)</label>
+      <input type="range" min="1" max="200" id="width" name="width" value="35" step="0.1">
+      <input type="text" for="width" id="width_label" class="number">
+    </div>
+    <div class="row">
+      <label>min Wavenumber (1/cm)</label>
+      <input type="range" min="0" max="6000" id="k0" name="k0" step="0.1">
+      <input type="text" for="k0" id="k0_label" class="number">
+    </div>
+    <div class="row">
+      <label>max Wavenumber (1/cm)</label>
+      <input type="range" min="0" max="6000" id="k1" name="k1" step="0.1">
+      <input type="text" for="k1" id="k1_label" class="number">
+    </div>
+    <div class="row gap topbar">
+      <label>Thickness (mm)</label>
+      <input type="text" id="thickness" class="number">
+      <label>Refractive Index</label>
+      <input type="text" id="refractive_index" class="number" value="1.55">
+    </div>
+    <div class="row gap">
+      <label>Fringing (1/cm)</label>
+      <input type="text" id="fringing" class="number" value="125">
+    </div>
+    <div class="row gap topbar">
+      <div>
+        <input type="checkbox" checked id="xreversed">
+        <label for="xreversed">Reversed wavenumber axis</label>
+      </div>
+      <div class="" title="Apply a derivative to the amplitude spectrum to flatten it">
+        <input type="checkbox" checked id="spectrum_flat">
+        <label for="spectrum_flat">Flatten spectrum</label>
+      </div>
+    </div>
+  </div>
+</body>
+<style>
+  body {
+      position: relative;
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      font-family: sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+  }
+  #msg {
+      background: rgb(255,96,96);
+      border-radius: 0.2em;
+  }
+  .menu {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+  }
+  #dropdiv {
+      width: 60%;
+      height: 60%;
+      margin: auto;
+      box-sizing: border-box;
+      position: relative;
+      border: 1px solid black;
+      display: flex;
+      flex-flow: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.3em;
+  }
+  .gray {
+      background: #ccc;
+  }
+  #title {
+      font-size: 3em;
+  }
+  #d {
+      display: none;
+      margin: auto;
+      padding: 0;
+      position: relative;
+      width: 95%;
+      height: 95%;
+      box-sizing: border-box;
+  }
+  label {
+      width: 15ch;
+  }
+  .number {
+      margin-left: 0.3em;
+      width: 8ch;
+  }
+  .window {
+      display: none;
+      position: absolute;
+      border: 1px solid black;
+      background: white;
+      padding: 10px;
+      padding-top: calc(10px + 1.2em);
+      margin: 0px;
+      box-sizing: border-box;
+      border-radius: 0.3em;
+      box-shadow: 2px 2px 1px 1px rgb(0 0 0 / 0.2);
+  }
+
+  #freqplot_div {
+      bottom: 10px;
+      right: 10px;
+  }
+  #control {
+      top: 10px;
+      right: 10px;
+  }
+  .row {
+      display: flex;
+      flex-flow: row nowrap;
+      align-items: center;
+  }
+  .gap {
+      gap: 1em;
+  }
+  .topbar {
+      border-top: 1px solid #00000040;
+      margin-top: 0.5em;
+      padding-top: 0.5em;
+  }
+  .titlebar {
+      position: absolute;
+      top: 0px;
+      left: 0px;
+      padding-left: 0.5em;
+      background: lavender;
+      height: 1.2em;
+      width: 100%;
+      font-size: 0.9em;
+      border: 0px solid lime;
+      display: flex;
+      flex-flow: column;
+      align-items: left;
+      box-sizing: border-box;
+      justify-content: center;
+  }
+</style>
+<script type="module" src="main2.js"></script>
+<link rel="stylesheet" href="drag.css">
