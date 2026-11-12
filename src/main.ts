@@ -94,6 +94,12 @@ async function init(input: any[], filename: string): Promise<any> {
     k0 = x.at(0)
     k1 = x.at(-1)
 
+    if (k0 > k1 && dk0 < 0.0) { // inverted x-axis
+        [k0, k1] = [k1, k0];
+        dk0 = -dk0
+        x.reverse()
+        y.reverse()
+    }
     let k = arange(k0, k1 + dk0, dk0)
     let A = interp(k, x, y)
 
@@ -440,7 +446,6 @@ async function dropHandler(ev: DragEvent) {
     if (!files || files.length == 0) {
         return
     }
-
     const filename = files[0].name
     const txt = await files[0].text()
     let data = csv_parse(txt)
@@ -657,15 +662,15 @@ function update_fringe(ev: Event) {
     const t_el = $('#thickness') as HTMLInputElement
     const f_el = $('#fringing') as HTMLInputElement
     const ri_el = $('#refractive_index') as HTMLInputElement
-    let t = parseFloat(t_el.value) / 1000
+    let t = parseFloat(t_el.value)
     let f = parseFloat(f_el.value)
     let ri = parseFloat(ri_el.value)
     if (ev === null) {
-        t_el.value = ((1 / (2 * f * ri)) * 1000).toFixed(6)
+        t_el.value = ((1 / (2 * f * ri))).toFixed(6)
     } else if (ev.target == t_el) {
         f_el.value = (1 / (2 * t * ri)).toFixed(6)
     } else if (ev.target == f_el) {
-        t_el.value = ((1 / (2 * f * ri)) * 1000).toFixed(6)
+        t_el.value = ((1 / (2 * f * ri))).toFixed(6)
     } else if (ev.target == ri_el) {
         f_el.value = (1 / (2 * t * ri)).toFixed(6)
     }

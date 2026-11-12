@@ -17301,7 +17301,7 @@
     zoomRectFunctions
   };
 
-  // ../scipy_signal/scipy_signal.js
+  // src/scipy_signal.js
   function arange(v0, v1, dk) {
     let out = [];
     let v = v0;
@@ -18273,7 +18273,7 @@
     return filtfilt(b, a, data2);
   }
 
-  // ../fftpack/fftpack.js
+  // src/fftpack.js
   function fft(x) {
     const n = x.length;
     if (n == 1) {
@@ -19098,6 +19098,12 @@
     let k1 = Math.max(...x);
     k0 = x.at(0);
     k1 = x.at(-1);
+    if (k0 > k1 && dk0 < 0) {
+      [k0, k1] = [k1, k0];
+      dk0 = -dk0;
+      x.reverse();
+      y.reverse();
+    }
     let k = arange(k0, k1 + dk0, dk0);
     let A = interp(k, x, y);
     return { x, y, k, A, dk0, filename };
@@ -19611,15 +19617,15 @@
     const t_el = $("#thickness");
     const f_el = $("#fringing");
     const ri_el = $("#refractive_index");
-    let t = parseFloat(t_el.value) / 1e3;
+    let t = parseFloat(t_el.value);
     let f = parseFloat(f_el.value);
     let ri = parseFloat(ri_el.value);
     if (ev === null) {
-      t_el.value = (1 / (2 * f * ri) * 1e3).toFixed(6);
+      t_el.value = (1 / (2 * f * ri)).toFixed(6);
     } else if (ev.target == t_el) {
       f_el.value = (1 / (2 * t * ri)).toFixed(6);
     } else if (ev.target == f_el) {
-      t_el.value = (1 / (2 * f * ri) * 1e3).toFixed(6);
+      t_el.value = (1 / (2 * f * ri)).toFixed(6);
     } else if (ev.target == ri_el) {
       f_el.value = (1 / (2 * t * ri)).toFixed(6);
     }
